@@ -1,0 +1,347 @@
+// Piezas que se repiten en varias páginas
+
+// ---------- Icono de objeto: borde del color de su categoría ----------
+.item-icon {
+  display: block;
+  border-radius: 10px;
+  background: $raised;
+  border: 2px solid $border-control;
+  object-fit: contain;
+
+  &--sm { width: 40px; height: 40px; padding: 4px; }
+  &--md { width: 56px; height: 56px; padding: 6px; }
+  &--lg { width: 128px; height: 128px; padding: 14px; border-radius: 24px; border-width: 3px; }
+
+  @each $name, $color in $category-colors {
+    &--#{$name} { border-color: $color; }
+  }
+}
+
+// ---------- Etiqueta del tipo de build ----------
+.type-badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $on-color;
+
+  @each $name, $color in $type-colors {
+    &--#{$name} { background: $color; }
+  }
+}
+
+.badge-draft {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid $border-control;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $muted;
+  vertical-align: middle;
+}
+
+// ---------- Fila de build ----------
+.build-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.build-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  border-radius: $radius-card;
+  background: $card;
+  color: $text;
+  text-decoration: none;
+  transition: background 0.15s;
+
+  &:hover { background: $raised; color: $text; }
+
+  &__hero {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: top;
+    background: $raised;
+  }
+
+  &__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    margin: 0;
+    color: $muted;
+    font-size: 0.95rem;
+  }
+
+  &__items {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__more {
+    align-self: center;
+    color: $muted;
+    font-weight: 600;
+    padding-left: 0.25rem;
+  }
+
+  // En móvil, los objetos bajan a su propia línea
+  @include media-breakpoint-down(md) {
+    grid-template-columns: 56px 1fr;
+
+    &__hero { width: 56px; height: 56px; }
+    &__items { grid-column: 1 / -1; flex-wrap: wrap; }
+  }
+}
+
+// ---------- Estados: cargando, vacío y error ----------
+.state {
+  &--empty, &--error {
+    padding: 2rem;
+    border-radius: $radius-card;
+    background: $card;
+    text-align: center;
+
+    p { color: $muted; }
+  }
+
+  &--error p { color: $text; }
+
+  &--loading {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &--loading.state--card { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+  &--loading.state--tile { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+}
+
+.skeleton {
+  height: 88px;
+
+  &--card { height: auto; aspect-ratio: 280 / 380; }
+  &--tile { height: 84px; }
+  &--banner { height: 380px; }
+
+  border-radius: $radius-card;
+  background: linear-gradient(90deg, $card 30%, $raised 50%, $card 70%);
+  background-size: 300% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+// ---------- Filtros: chips redondos y buscador ----------
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1rem;
+
+  &--wrap { justify-content: flex-start; }
+
+  &__search {
+    flex: 0 1 320px;
+
+    @include media-breakpoint-down(md) { flex-basis: 100%; }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid $border-control;
+  border-radius: 99px;
+  background: transparent;
+  color: $text;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover { background: $raised; }
+
+  &[aria-pressed='true'] {
+    background: $teal;
+    border-color: $teal;
+    color: $on-color;
+    font-weight: 700;
+  }
+}
+
+.result-count {
+  min-height: 1.5rem;
+  color: $muted;
+  font-size: 0.95rem;
+}
+
+// ---------- Etiquetas de color ----------
+.role-pill, .cat-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.85rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: $on-color;
+  font-weight: 700;
+}
+
+.price {
+  font-weight: 800;
+  font-stretch: 115%;
+  color: $gold;
+}
+
+// ---------- Paneles y datos ----------
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+
+  > .state { grid-column: 1 / -1; }
+
+  @include media-breakpoint-down(lg) { grid-template-columns: 1fr; }
+}
+
+.panel {
+  padding: 1.5rem;
+  border-radius: $radius-card;
+  background: $card;
+
+  h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+
+  .item-grid { grid-template-columns: 1fr; }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 1.5rem 0 0;
+
+  dt { color: $muted; font-weight: 500; font-size: 0.9rem; }
+  dd { margin: 0; font-size: 1.6rem; font-weight: 800; font-stretch: 115%; }
+}
+
+.chart-box {
+  position: relative;
+  height: 240px;
+}
+
+.usage-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: usage;
+
+  li {
+    display: grid;
+    grid-template-columns: 1.5rem 40px 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    border-bottom: 1px solid $border;
+    counter-increment: usage;
+
+    &::before { content: counter(usage); color: $muted; font-weight: 700; }
+    &:last-child { border-bottom: 0; }
+  }
+
+  img { border-radius: 8px; background: $raised; padding: 3px; }
+  a { font-weight: 600; }
+  span { color: $muted; font-size: 0.9rem; }
+}
+
+// ---------- Tarjeta de héroe ----------
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  border-radius: $radius-card;
+  background: radial-gradient(circle at 50% 100%, var(--accent), $card 72%);
+  color: $text;
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s;
+  }
+
+  &:hover img { transform: scale(1.04); }
+
+  &__text {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    padding: 3.5rem 1.1rem 1rem;
+    background: linear-gradient(transparent, $bg 70%);
+  }
+
+  &__name { font-size: 1.35rem; font-weight: 800; font-stretch: 115%; }
+  &__role { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+}
+
+// ---------- Tarjeta de objeto ----------
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.item-card {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 84px;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border-radius: 18px;
+  background: $card;
+  color: $text;
+  text-decoration: none;
+  transition: background 0.15s;
+
+  &:hover { background: $raised; color: $text; }
+
+  .panel & { background: $raised; }
+
+  &__text { display: flex; flex-direction: column; min-width: 0; }
+  &__name { font-weight: 700; line-height: 1.25; }
+  &__en { color: $muted; font-size: 0.85rem; }
+}

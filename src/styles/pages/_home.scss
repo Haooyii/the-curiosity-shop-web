@@ -1,0 +1,94 @@
+// Inicio: rejilla tipo "bento"
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  &__stack {
+    grid-column: span 4;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @include media-breakpoint-down(lg) {
+    > * { grid-column: 1 / -1 !important; }
+    &__stack { grid-template-columns: 1fr 1fr; }
+  }
+
+  @include media-breakpoint-down(sm) {
+    &__stack { grid-template-columns: 1fr; }
+  }
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+  padding: 1.75rem;
+  border-radius: $radius-card;
+  background: $card;
+  color: $text;
+  text-decoration: none;
+
+  p { margin: 0; color: $muted; max-width: 30ch; }
+
+  &__title { margin: 0 0 0.35rem; font-size: 1.6rem; }
+
+  &--link {
+    transition: background 0.2s;
+
+    &:hover { background: $raised; color: $text; }
+  }
+
+  // Celda grande: imagen de fondo a la derecha y degradado para que el texto se lea
+  &--lead {
+    grid-column: span 8;
+    min-height: 520px;
+    padding: 2.75rem;
+    background: #0d1b24;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, #0d1b24 25%, rgba(#0d1b24, 0.55) 60%, transparent 85%);
+    }
+
+    h1 { margin: 0 0 1.1rem; max-width: 11ch; }
+
+    p { max-width: 38ch; font-size: 1.15rem; color: #d9e2ea; margin-bottom: 1.5rem; }
+  }
+
+  &__art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  // Retrato y objeto decorativos, arriba a la derecha
+  &__portrait, &__item {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: -1;
+    transition: transform 0.3s;
+  }
+
+  &__portrait { width: 120px; height: 120px; border-radius: 20px; object-fit: cover; object-position: top; }
+  &__item { width: 96px; height: 96px; padding: 10px; border-radius: 18px; border: 2px solid $weapon; background: $raised; }
+
+  &--link:hover &__portrait, &--link:hover &__item { transform: scale(1.05); }
+}

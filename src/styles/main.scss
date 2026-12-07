@@ -1,0 +1,13 @@
+// Orden: nuestras variables → Bootstrap (las usa) → nuestras reglas
+@import 'variables';
+@import 'bootstrap/scss/bootstrap';
+
+@import 'base';
+@import 'layout';
+@import 'components';
+@import 'pages/home';
+@import 'pages/heroes';
+@import 'pages/items';
+@import 'pages/builds';
+@import 'pages/editor';
+@import 'pages/admin';

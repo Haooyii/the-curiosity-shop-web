@@ -1,0 +1,22 @@
+{
+  "name": "the-curiosity-shop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.2",
+    "sweetalert2": "^11.26.26"
+  }
+}

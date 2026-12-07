@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Gestión · The Curiosity Shop</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header id="site-header"></header>
+
+    <main id="main" class="container-xl">
+      <section class="admin-head">
+        <h1>Gestión</h1>
+        <p>Alta, edición y borrado de héroes y objetos.</p>
+        <dl class="admin-head__counts">
+          <div><dt>Héroes</dt><dd id="hero-count">—</dd></div>
+          <div><dt>Objetos</dt><dd id="item-count">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="admin-tabs" role="tablist" aria-label="Qué gestionar">
+        <button type="button" role="tab" class="admin-tab" id="tab-heroes" aria-controls="panel-heroes" aria-selected="true">Héroes</button>
+        <button type="button" role="tab" class="admin-tab" id="tab-items" aria-controls="panel-items" aria-selected="false" tabindex="-1">Objetos</button>
+      </div>
+
+      <!-- Héroes -->
+      <section class="admin-layout" id="panel-heroes" role="tabpanel" aria-labelledby="tab-heroes">
+        <div class="panel">
+          <h2>Héroes</h2>
+          <div id="hero-table"></div>
+        </div>
+        <form class="panel admin-form" id="hero-form" novalidate>
+          <h2 id="hero-form-title">Nuevo héroe</h2>
+          <div id="hero-form-alert"></div>
+          <div>
+            <label class="form-label" for="hero-name">Nombre</label>
+            <input class="form-control" id="hero-name" autocomplete="off" aria-describedby="hero-name-error" />
+            <div class="invalid-feedback" id="hero-name-error"></div>
+          </div>
+          <div class="admin-form__row">
+            <div>
+              <label class="form-label" for="hero-role">Rol</label>
+              <select class="form-select" id="hero-role" aria-describedby="hero-role-error"></select>
+              <div class="invalid-feedback" id="hero-role-error"></div>
+            </div>
+            <div>
+              <label class="form-label" for="hero-health">Vida base</label>
+              <input class="form-control" id="hero-health" type="number" min="1" step="1" inputmode="numeric" aria-describedby="hero-health-error" />
+              <div class="invalid-feedback" id="hero-health-error"></div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="hero-date">Fecha de lanzamiento</label>
+            <input class="form-control" id="hero-date" type="date" />
+          </div>
+          <div>
+            <label class="form-label" for="hero-image">Imagen</label>
+            <input class="form-control" id="hero-image" placeholder="/img/heroes/nombre.webp" autocomplete="off" />
+            <div class="form-text">Ruta dentro de <code>public/</code> de la web.</div>
+          </div>
+          <div>
+            <label class="form-label" for="hero-description">Descripción</label>
+            <textarea class="form-control" id="hero-description" rows="4"></textarea>
+          </div>
+          <div class="admin-form__buttons">
+            <button type="submit" class="btn btn-gold" id="hero-submit">Crear héroe</button>
+            <button type="button" class="btn btn-outline-light" id="hero-cancel" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Objetos -->
+      <section class="admin-layout" id="panel-items" role="tabpanel" aria-labelledby="tab-items" hidden>
+        <div class="panel">
+          <h2>Objetos</h2>
+          <div id="item-table"></div>
+        </div>
+        <form class="panel admin-form" id="item-form" novalidate>
+          <h2 id="item-form-title">Nuevo objeto</h2>
+          <div id="item-form-alert"></div>
+          <div class="admin-form__row">
+            <div>
+              <label class="form-label" for="item-name">Nombre (inglés)</label>
+              <input class="form-control" id="item-name" autocomplete="off" lang="en" aria-describedby="item-name-error" />
+              <div class="invalid-feedback" id="item-name-error"></div>
+            </div>
+            <div>
+              <label class="form-label" for="item-name-es">Nombre en español</label>
+              <input class="form-control" id="item-name-es" autocomplete="off" aria-describedby="item-name-es-error" />
+              <div class="invalid-feedback" id="item-name-es-error"></div>
+            </div>
+          </div>
+          <div class="admin-form__row">
+            <div>
+              <label class="form-label" for="item-category">Categoría</label>
+              <select class="form-select" id="item-category" aria-describedby="item-category-error"></select>
+              <div class="invalid-feedback" id="item-category-error"></div>
+            </div>
+            <div>
+              <label class="form-label" for="item-cost">Precio</label>
+              <select class="form-select" id="item-cost" aria-describedby="item-cost-error"></select>
+              <div class="invalid-feedback" id="item-cost-error"></div>
+            </div>
+          </div>
+          <fieldset>
+            <legend class="form-label">Sale de (hasta 2, más baratos)</legend>
+            <div class="admin-form__row">
+              <select class="form-select" id="item-component-1" aria-label="Primer componente" aria-describedby="item-component-1-error"></select>
+              <select class="form-select" id="item-component-2" aria-label="Segundo componente"></select>
+            </div>
+            <div class="invalid-feedback d-block" id="item-component-1-error"></div>
+          </fieldset>
+          <div>
+            <label class="form-label" for="item-image">Imagen</label>
+            <input class="form-control" id="item-image" placeholder="/img/items/nombre.webp" autocomplete="off" />
+          </div>
+          <div>
+            <label class="form-label" for="item-description">Descripción</label>
+            <textarea class="form-control" id="item-description" rows="3"></textarea>
+          </div>
+          <div class="admin-form__buttons">
+            <button type="submit" class="btn btn-gold" id="item-submit">Crear objeto</button>
+            <button type="button" class="btn btn-outline-light" id="item-cancel" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="/src/pages/admin/admin.js"></script>
+  </body>
+</html>

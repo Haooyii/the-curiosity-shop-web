@@ -1,0 +1,44 @@
+// Listado y detalle de objetos
+
+.item-group {
+  margin-top: 2rem;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-left: 0.9rem;
+    border-left: 5px solid var(--accent);
+
+    span { color: $muted; font-size: 1rem; font-weight: 600; font-stretch: 100%; }
+  }
+}
+
+.item-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 0.5rem;
+  padding: 2.25rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, $card), $card 55%);
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+
+    h1 { margin: 0.9rem 0 0.25rem; }
+  }
+
+  &__en { margin: 0 0 1rem; color: $muted; }
+  &__description { max-width: 60ch; margin: 0; font-size: 1.1rem; }
+
+  @include media-breakpoint-down(md) {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+
+    .item-icon--lg { width: 96px; height: 96px; }
+  }
+}

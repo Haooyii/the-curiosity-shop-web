@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Builds · The Curiosity Shop</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header id="site-header"></header>
+
+    <main id="main" class="container-xl">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Builds</h1>
+          <p class="page-intro">Todas las builds, también los borradores. Filtra por tipo o por héroe.</p>
+        </div>
+        <a class="btn btn-primary" href="/editor.html">Crear build</a>
+      </div>
+
+      <div class="toolbar toolbar--wrap">
+        <div>
+          <span class="form-label" id="type-label">Tipo</span>
+          <div class="chips" id="type-filter" role="group" aria-labelledby="type-label"></div>
+        </div>
+        <div class="toolbar__field">
+          <label class="form-label" for="hero-filter">Héroe</label>
+          <select class="form-select" id="hero-filter">
+            <option value="">Todos los héroes</option>
+          </select>
+        </div>
+        <div class="toolbar__field">
+          <label class="form-label" for="sort">Orden</label>
+          <select class="form-select" id="sort">
+            <option value="newest">Más recientes</option>
+            <option value="oldest">Más antiguas</option>
+          </select>
+        </div>
+        <div class="toolbar__search">
+          <label class="form-label" for="build-search">Buscar por título</label>
+          <input class="form-control" id="build-search" type="search" placeholder="Ej.: muro" autocomplete="off" />
+        </div>
+      </div>
+
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div id="build-list"></div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="/src/pages/builds.js"></script>
+  </body>
+</html>

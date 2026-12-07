@@ -1,0 +1,63 @@
+// Colores del sistema de diseño (design-system/the-curiosity-shop/MASTER.md)
+$bg: #0c1117;
+$card: #151c25;
+$raised: #1f2935;
+$border: #2a3644;          // decorativo
+$border-control: #71859c;  // bordes de campos y botones: contraste ≥ 3:1
+$text: #f2f5f8;
+$muted: #a9b6c5;
+$teal: #5fe0cb;            // acción principal y foco
+$orange: #ff7a45;
+$gold: #f5c04d;            // gestión
+$danger: #ff7b74;          // borrar
+$on-color: #0c1117;        // texto sobre un color sólido: casi negro
+
+$weapon: #f08a4b;
+$vitality: #7fc45a;
+$spirit: #b58cf0;
+
+$role-colors: (
+  frontline: #ff7a45,
+  hard-carry: #f5c04d,
+  soft-carry: #b58cf0,
+  support: #5fe0cb,
+);
+
+$category-colors: (
+  weapon: $weapon,
+  vitality: $vitality,
+  spirit: $spirit,
+);
+
+// Tipos de build: reutilizan los colores de categoría
+$type-colors: (
+  gun: $weapon,
+  spirit: $spirit,
+  tank: $vitality,
+  hybrid: $gold,
+);
+
+$radius-card: 24px;
+$radius-control: 12px;
+$font-family: 'Archivo Variable', system-ui, sans-serif;
+
+// ---------- Bootstrap: sus variables se cambian ANTES de importarlo ----------
+$primary: $teal;
+$danger-bs: $danger;
+$font-family-sans-serif: $font-family;
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+$border-radius: $radius-control;
+$border-radius-lg: $radius-control;
+$border-radius-sm: 8px;
+$btn-font-weight: 600;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1200px);
+
+// Modo oscuro de Bootstrap (data-bs-theme="dark" en <html>)
+$body-bg-dark: $bg;
+$body-color-dark: $text;
+$body-secondary-color-dark: $muted;
+$body-tertiary-bg-dark: $card;
+$border-color-dark: $border;
+$link-color-dark: $teal;
+$link-hover-color-dark: lighten($teal, 10%);

@@ -1,0 +1,166 @@
+// Crear / editar build
+
+.editor-basics {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem 1.5rem;
+
+  &__title { grid-column: 1 / -1; }
+
+  fieldset { grid-column: 1 / -1; margin: 0; }
+
+  @include media-breakpoint-down(md) { grid-template-columns: 1fr; }
+}
+
+// Los radios de tipo se ven como chips: el input está oculto pero sigue usándose con teclado
+.chip--radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+
+  &.is-checked {
+    background: $teal;
+    border-color: $teal;
+    color: $on-color;
+    font-weight: 700;
+  }
+
+  &:focus-within { outline: 3px solid $teal; outline-offset: 3px; }
+}
+
+.editor-sections {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.editor-section {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: $radius-card;
+  background: $card;
+  border-left: 5px solid $teal;
+
+  &--custom { border-left-color: $gold; }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+
+  &__kind {
+    font-weight: 800;
+    font-stretch: 115%;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $muted;
+  }
+
+  &__buttons { display: flex; gap: 0.35rem; }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    margin-top: 0.5rem;
+
+    @include media-breakpoint-down(md) { grid-template-columns: 1fr; }
+  }
+
+  &__empty { margin: 1rem 0 0; }
+
+  &__add { margin-top: 1rem; min-height: 44px; }
+}
+
+.editor-items {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 14px;
+    background: $raised;
+  }
+
+  &__name { font-weight: 600; }
+
+  &__buttons { display: flex; gap: 0.25rem; }
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid $border-control;
+  border-radius: 10px;
+  background: transparent;
+  color: $text;
+  font-weight: 700;
+
+  &:hover:not(:disabled) { background: lighten($raised, 6%); }
+  &:disabled { opacity: 0.35; }
+
+  &--danger { color: $danger; }
+}
+
+.editor-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1rem 0;
+  background: rgba($bg, 0.95);
+  border-top: 1px solid $border;
+
+  &__spacer { flex: 1; }
+}
+
+// ---------- Selector de objetos (modal) ----------
+.picker {
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.picker-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: $card;
+  color: $text;
+  text-align: left;
+
+  &:hover:not(:disabled) { background: $raised; }
+
+  &[aria-pressed='true'] {
+    border-color: $teal;
+    background: rgba($teal, 0.12);
+  }
+
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  &__text { display: flex; flex-direction: column; }
+  &__name { font-weight: 600; line-height: 1.25; }
+  &__note { color: $muted; font-size: 0.85rem; }
+}

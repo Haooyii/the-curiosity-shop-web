@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Crear build · The Curiosity Shop</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header id="site-header"></header>
+
+    <main id="main" class="container-xl">
+      <a class="back-link" id="back-link" href="/builds.html">← Builds</a>
+      <h1 class="page-title" id="editor-title">Crear build</h1>
+      <p class="page-intro" id="editor-intro">Se guarda como borrador. Cuando Early, Mid y Late tengan objetos, podrás publicarla desde su página.</p>
+      <div id="editor"></div>
+    </main>
+
+    <!-- Selector de objetos: ventana modal de Bootstrap -->
+    <div class="modal fade" id="picker" tabindex="-1" aria-labelledby="picker-title" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content picker">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="picker-title">Añadir objetos</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="toolbar">
+              <div class="chips" id="picker-categories" role="group" aria-label="Filtrar por categoría"></div>
+              <div class="toolbar__search">
+                <label class="form-label" for="picker-search">Buscar</label>
+                <input class="form-control" id="picker-search" type="search" placeholder="Nombre del objeto" autocomplete="off" />
+              </div>
+            </div>
+            <p class="muted small" id="picker-help">Pulsa un objeto para añadirlo; púlsalo otra vez para quitarlo.</p>
+            <div id="picker-items"></div>
+          </div>
+          <div class="modal-footer">
+            <span class="me-auto muted" id="picker-count" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Listo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="/src/pages/editor.js"></script>
+  </body>
+</html>

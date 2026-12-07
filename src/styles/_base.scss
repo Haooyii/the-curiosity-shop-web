@@ -1,0 +1,117 @@
+// Reglas generales que no da Bootstrap
+
+// Los colores también como variables CSS, para poder leerlos desde JavaScript (gráficos)
+:root {
+  --text: #{$text};
+  --muted: #{$muted};
+  --border: #{$border};
+  --card: #{$card};
+
+  @each $name, $color in $type-colors { --type-#{$name}: #{$color}; }
+  @each $name, $color in $role-colors { --role-#{$name}: #{$color}; }
+  @each $name, $color in $category-colors { --cat-#{$name}: #{$color}; }
+}
+
+// Cada rol y categoría deja su color en --accent: los componentes solo usan --accent
+@each $name, $color in $role-colors {
+  .role--#{$name} { --accent: #{$color}; }
+}
+
+@each $name, $color in $category-colors {
+  .cat--#{$name} { --accent: #{$color}; }
+}
+
+.muted { color: $muted; }
+
+.page-title { margin: 2.5rem 0 0.75rem; }
+
+.page-intro {
+  max-width: 60ch;
+  margin-bottom: 2rem;
+  color: $muted;
+  font-size: 1.1rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body {
+  font-variant-numeric: tabular-nums;   // cifras del mismo ancho: los precios quedan alineados
+  overflow-x: clip;
+}
+
+h1, h2, .display-title {
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+
+// Foco siempre visible al usar el teclado
+:focus-visible {
+  outline: 3px solid $teal;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: $teal;
+  color: $on-color;
+  font-weight: 700;
+  border-radius: $radius-control;
+
+  &:focus { top: 1rem; }
+}
+
+// Zonas táctiles de 44px como mínimo
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  --bs-btn-color: #{$on-color};
+  --bs-btn-hover-color: #{$on-color};
+  --bs-btn-active-color: #{$on-color};
+  font-weight: 700;
+}
+
+.btn-gold {
+  --bs-btn-bg: #{$gold};
+  --bs-btn-border-color: #{$gold};
+  --bs-btn-color: #{$on-color};
+  --bs-btn-hover-bg: #{lighten($gold, 8%)};
+  --bs-btn-hover-border-color: #{lighten($gold, 8%)};
+  --bs-btn-hover-color: #{$on-color};
+  --bs-btn-active-bg: #{$gold};
+  --bs-btn-active-color: #{$on-color};
+  font-weight: 700;
+}
+
+.btn-outline-light {
+  --bs-btn-border-color: #{$border-control};
+}
+
+// Sin animaciones si el sistema lo pide
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
